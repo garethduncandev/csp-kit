@@ -25,7 +25,8 @@ describe('hashLocalResources', () => {
       'script',
       $,
       'sha256',
-      '/fake/path.html'
+      '/fake/path.html',
+      '/fake'
     );
     expect(results).toHaveLength(1);
     expect(results[0].resourceLocation).toBe('local');

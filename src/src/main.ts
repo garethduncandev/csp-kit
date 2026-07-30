@@ -15,7 +15,8 @@ import { logCiResult, logDebug, logInfo } from './logger.js';
 import { getFilePaths } from './paths/get-file-paths.js';
 
 export async function main(config: Config): Promise<void> {
-  const allFilePaths = getFilePaths(path.resolve(config.options.directory));
+  const rootDir = path.resolve(config.options.directory);
+  const allFilePaths = getFilePaths(rootDir);
   const htmlFilePaths = allFilePaths.filter((filePath) =>
     ['.html', '.htm'].includes(path.extname(filePath))
   );
@@ -29,7 +30,8 @@ export async function main(config: Config): Promise<void> {
     const result = await cspCreate(
       config.directives,
       htmlFilePath,
-      config.options.sha
+      config.options.sha,
+      rootDir
     );
     const csp = result.csp;
     const cspString = cspStringify(csp);

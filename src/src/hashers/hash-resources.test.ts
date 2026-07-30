@@ -39,7 +39,8 @@ describe('hashHtmlResources', () => {
       $,
       '/fake/path.html',
       'sha256',
-      'script'
+      'script',
+      '/fake'
     );
     expect(results).toHaveLength(3);
     expect(results.map((r) => r.hash)).toEqual([
