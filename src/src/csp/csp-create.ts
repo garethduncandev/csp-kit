@@ -7,7 +7,8 @@ import { Csp } from './csp.js';
 export async function cspCreate(
   directives: { [key: string]: string[] },
   htmlFilePath: string,
-  sha: SHA
+  sha: SHA,
+  rootDir: string
 ): Promise<{ hashes: HashResult[]; csp: Csp }> {
   const htmlContent = fs.readFileSync(htmlFilePath, 'utf-8');
   const cheerio = await import('cheerio');
@@ -17,13 +18,15 @@ export async function cspCreate(
     parsedHtmlContent,
     htmlFilePath,
     sha,
-    'script'
+    'script',
+    rootDir
   );
   const styleHashesArr = await hashHtmlResources(
     parsedHtmlContent,
     htmlFilePath,
     sha,
-    'style'
+    'style',
+    rootDir
   );
 
   // Start with directives found in config

@@ -9,14 +9,16 @@ export async function hashHtmlResources(
   parsedHtmlContent: CheerioAPI,
   htmlFilePath: string,
   sha: SHA,
-  resourceType: 'script' | 'style'
+  resourceType: 'script' | 'style',
+  rootDir: string
 ): Promise<HashResult[]> {
   // Hash local external resources
   const localExternalHashes = hashLocalResources(
     resourceType,
     parsedHtmlContent,
     sha,
-    htmlFilePath
+    htmlFilePath,
+    rootDir
   );
 
   // Hash remote external resources
