@@ -1,6 +1,6 @@
 import { configExists } from '../config/config-exists.js';
 import { defaultConfig } from '../config/default-config.js';
-import { exportDefaultConfig } from '../config/export-default-config.js';
+import { exportTemplateConfig } from '../config/export-default-config.js';
 import { getConfig } from '../config/get-config.js';
 import {
   logDebug,
@@ -43,7 +43,7 @@ export async function cliHandleAction(
   const createEmptyConfig = cliParameters.createEmptyConfig ?? false;
   if (createEmptyConfig) {
     logInfo('Creating empty config file at:', config.options.directory);
-    exportDefaultConfig(config.options.directory);
+    exportTemplateConfig(config.options.directory);
     return;
   }
 
