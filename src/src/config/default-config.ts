@@ -13,6 +13,23 @@ export function defaultConfig(): Config {
     },
     directives: {
       'default-src': ["'none'"],
+    },
+  };
+}
+
+export function templateConfig(): Config {
+  return {
+    options: {
+      sha: 'sha256',
+      directory: './',
+      addMetaTag: false,
+      addIntegrityAttributes: false,
+      logLevel: 'info',
+      ci: false,
+      exportJsonPath: undefined,
+    },
+    directives: {
+      'default-src': ["'none'"],
       'script-src': ["'self'"],
       'style-src': ["'self'"],
       'img-src': ["'self'"],
